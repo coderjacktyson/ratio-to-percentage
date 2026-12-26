@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ratio to Percentage Calculator</title><style>body{font-family:system-ui,Arial,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.6;color:#17202a}label{display:block;margin:14px 0 4px;font-weight:600}input{width:100%;padding:10px;font-size:1rem;box-sizing:border-box}button{margin-top:18px;padding:11px 22px;font-size:1rem;cursor:pointer}#result{margin-top:20px;padding:16px;background:#eef6ff;border-radius:8px;font-size:1.1rem}</style></head>
+<body><h1>Ratio to Percentage Calculator</h1><p>Enter both parts of a ratio to see each part as a percentage of the whole. For a ratio a:b, the shares are a/(a+b) × 100 and b/(a+b) × 100.</p>
+<label for="a">First part (a)</label><input id="a" type="number" step="any" value="3">
+<label for="b">Second part (b)</label><input id="b" type="number" step="any" value="1">
+<button id="calc" type="button">Calculate percentages</button><div id="result" aria-live="polite"></div>
+<script>
+function fmt(n){return Number(n.toFixed(2)).toString();}
+document.getElementById('calc').addEventListener('click',function(){
+var a=parseFloat(document.getElementById('a').value),b=parseFloat(document.getElementById('b').value),r=document.getElementById('result');
+if(isNaN(a)||isNaN(b)||a<0||b<0||a+b===0){r.textContent='Please enter non-negative numbers with a total above zero.';return;}
+var t=a+b;r.textContent='First part: '+fmt(a/t*100)+'% | Second part: '+fmt(b/t*100)+'% (total parts: '+fmt(t)+')';});
+</script></body></html>
